@@ -1,9 +1,9 @@
 package com.blog.Controller;
 
 import com.blog.Dto.UserDto;
-import com.blog.Entity.User;
 import com.blog.Services.UserService;
 import com.blog.playloads.ApiResponse;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +17,7 @@ public class UserController {
     @Autowired
     private UserService userService;
     @PostMapping("/add")
-    public ResponseEntity<UserDto> createUser(@RequestBody UserDto userDto) {
+    public ResponseEntity<UserDto> createUser(@Valid @RequestBody UserDto userDto) {
            UserDto newUser = this.userService.createUser(userDto);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
