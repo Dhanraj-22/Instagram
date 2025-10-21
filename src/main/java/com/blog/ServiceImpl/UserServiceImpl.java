@@ -1,4 +1,4 @@
-package com.blog.Services.ServiceImpl;
+package com.blog.ServiceImpl;
 
 import com.blog.Dto.UserDto;
 import com.blog.Entity.User;

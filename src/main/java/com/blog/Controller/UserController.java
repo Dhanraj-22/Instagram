@@ -37,10 +37,7 @@ public class UserController {
                 userDtos = this.
                 userService.
                 getAllUsers();
-        return new
-                ResponseEntity<>
-                (userDtos,
-                        HttpStatus.OK);
+        return new ResponseEntity<>(userDtos, HttpStatus.OK);
     }
 
     @DeleteMapping("/delete/{id}")
