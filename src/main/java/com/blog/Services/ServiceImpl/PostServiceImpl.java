@@ -9,13 +9,14 @@ import com.blog.Repositores.CategoryRepo;
 import com.blog.Repositores.PostRepo;
 import com.blog.Repositores.UserRepo;
 import com.blog.Services.PostService;
-import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class PostServiceImpl implements PostService {
     @Autowired
@@ -50,28 +51,49 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void delete(PostDto postDto) {
-
+    public void delete(Integer postId) {
+   Post post=postRepo.findById(postId).orElseThrow(()->
+            new ResourceNotFoundException("post","post id",postId));
+   postRepo.delete(post);
     }
 
     @Override
-    public Post findById(Integer postId) {
-        return null;
+    public PostDto findById(Integer postId) {
+        Post post=postRepo.findById(postId)
+                .orElseThrow(()->
+                new ResourceNotFoundException
+                        ("post","post id",postId));
+        return modelMapper.map(post,PostDto.class);
     }
 
     @Override
-    public List<Post> findAll() {
-        return List.of();
+    public List<PostDto> findAll() {
+        List<Post> posts=postRepo.findAll();
+
+        return posts.stream().map(post->
+                modelMapper.map(post,PostDto.class)).
+                collect(Collectors.toList());
     }
 
     @Override
-    public List<Post> findAllByUserId(Integer userId) {
-        return List.of();
+    public List<PostDto> findAllByUserId(Integer userId) {
+        User user=userRepo.findById(userId).orElseThrow(()->
+                new ResourceNotFoundException("user"
+                        ,"user id",userId));
+        List<Post> posts=postRepo.findByUser(user);
+        return posts.stream().map(post->
+                modelMapper.map(post,PostDto.class))
+                .collect(Collectors.toList());
     }
 
     @Override
-    public List<Post> findByCategoryId(Integer categoryId) {
-        return List.of();
+    public List<PostDto> findByCategoryId(Integer categoryId) {
+        Category category=categoryRepo.findById(categoryId).orElseThrow(()->new
+                ResourceNotFoundException("category","category id",categoryId));
+        List<Post> posts=postRepo.findByCategory(category);
+
+        return posts.stream().map((post)->modelMapper
+                .map(post,PostDto.class)).collect(Collectors.toList());
     }
 
     @Override
